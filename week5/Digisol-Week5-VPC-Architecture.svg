@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2F5597"/></marker>
+ <style>
+ text{font-family:Arial,sans-serif;fill:#1F2937}
+ .title{font-size:29px;font-weight:bold;fill:#17365D}.head{font-size:19px;font-weight:bold}.body{font-size:16px}.small{font-size:14px}
+ .vpc{fill:#F7FAFF;stroke:#4472C4;stroke-width:3;stroke-dasharray:11 7}
+ .az{fill:#F8FAFC;stroke:#7F8C8D;stroke-width:2;stroke-dasharray:8 6}
+ .pub{fill:#E2F0D9;stroke:#70AD47;stroke-width:2}.priv{fill:#DDEBF7;stroke:#5B9BD5;stroke-width:2}
+ .svc{fill:#FFF2CC;stroke:#D6B656;stroke-width:2}.route{fill:#FFFFFF;stroke:#7F8C8D;stroke-width:2}
+ .note{fill:#FCE4D6;stroke:#C65911;stroke-width:2}
+ .arrow{fill:none;stroke:#2F5597;stroke-width:3;marker-end:url(#arr)}
+ .dashed{fill:none;stroke:#C65911;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#arr)}
+</style></defs>
+<rect width="1600" height="1050" fill="#FFFFFF"/>
+<text x="800" y="45" text-anchor="middle" class="title">DIGISOL | AWS WEEK 5 — VPC ARCHITECTURE</text>
+
+<!-- Control plane outside VPC -->
+<rect x="250" y="78" width="260" height="75" rx="13" class="svc"/>
+<text x="380" y="108" text-anchor="middle" class="head">Administrator</text><text x="380" y="133" text-anchor="middle" class="body">Browser / AWS Console</text>
+<rect x="625" y="78" width="330" height="75" rx="13" class="svc"/>
+<text x="790" y="108" text-anchor="middle" class="head">AWS Systems Manager</text><text x="790" y="133" text-anchor="middle" class="body">Session Manager</text>
+<rect x="1110" y="78" width="300" height="75" rx="13" class="svc"/>
+<text x="1260" y="108" text-anchor="middle" class="head">AWS public endpoints</text><text x="1260" y="133" text-anchor="middle" class="body">Internet / SSM endpoints</text>
+<path d="M510 115 L625 115" class="dashed"/><path d="M955 115 L1110 115" class="dashed"/>
+
+<!-- VPC and routing layer -->
+<rect x="35" y="205" width="1530" height="790" rx="20" class="vpc"/>
+<text x="70" y="248" class="head">VPC: Digisol-Week5-VPC  |  10.0.0.0/16</text>
+
+<rect x="75" y="275" width="340" height="110" rx="12" class="route"/>
+<text x="245" y="310" text-anchor="middle" class="head">Public route table</text>
+<text x="245" y="340" text-anchor="middle" class="body">Digisol-Public-RT</text>
+<text x="245" y="366" text-anchor="middle" class="body">0.0.0.0/0 → Internet Gateway</text>
+
+<rect x="445" y="275" width="390" height="110" rx="12" class="route"/>
+<text x="640" y="310" text-anchor="middle" class="head">Private route table</text>
+<text x="640" y="340" text-anchor="middle" class="body">Digisol-Private-RT</text>
+<text x="640" y="366" text-anchor="middle" class="body">0.0.0.0/0 → NAT Gateway</text>
+
+<rect x="1160" y="275" width="340" height="110" rx="12" class="svc"/>
+<text x="1330" y="310" text-anchor="middle" class="head">Internet Gateway</text>
+<text x="1330" y="340" text-anchor="middle" class="body">Digisol-Week5-IGW</text>
+<text x="1330" y="366" text-anchor="middle" class="small">Attached to the VPC</text>
+
+
+<!-- AZ A -->
+<rect x="75" y="420" width="690" height="390" rx="16" class="az"/>
+<text x="105" y="455" class="head">Availability Zone A</text>
+<rect x="110" y="480" width="620" height="140" rx="13" class="pub"/>
+<text x="420" y="515" text-anchor="middle" class="head">PUBLIC SUBNET A — Digisol-Public-A</text>
+<text x="420" y="543" text-anchor="middle" class="body">10.0.1.0/24  |  Uses Digisol-Public-RT</text>
+<rect x="255" y="558" width="330" height="48" rx="10" class="svc"/>
+<text x="420" y="588" text-anchor="middle" class="body">NAT Gateway: Digisol-Week5-NAT • EIP</text>
+
+<rect x="110" y="650" width="620" height="135" rx="13" class="priv"/>
+<text x="420" y="685" text-anchor="middle" class="head">PRIVATE SUBNET A — Digisol-Private-A</text>
+<text x="420" y="713" text-anchor="middle" class="body">10.0.11.0/24  |  Uses Digisol-Private-RT</text>
+<rect x="255" y="728" width="330" height="45" rx="9" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420" y="756" text-anchor="middle" class="body">Ubuntu EC2 • No public IP • No inbound SSH</text>
+
+<!-- AZ B -->
+<rect x="835" y="420" width="690" height="390" rx="16" class="az"/>
+<text x="865" y="455" class="head">Availability Zone B</text>
+<rect x="870" y="480" width="620" height="140" rx="13" class="pub"/>
+<text x="1180" y="515" text-anchor="middle" class="head">PUBLIC SUBNET B — Digisol-Public-B</text>
+<text x="1180" y="543" text-anchor="middle" class="body">10.0.2.0/24  |  Uses Digisol-Public-RT</text>
+<text x="1180" y="585" text-anchor="middle" class="small">Public IP assignment enabled for this subnet</text>
+
+<rect x="870" y="650" width="620" height="135" rx="13" class="priv"/>
+<text x="1180" y="685" text-anchor="middle" class="head">PRIVATE SUBNET B — Digisol-Private-B</text>
+<text x="1180" y="713" text-anchor="middle" class="body">10.0.12.0/24  |  Uses Digisol-Private-RT</text>
+<text x="1180" y="756" text-anchor="middle" class="small">Private workloads • No direct IGW route</text>
+
+<!-- Traffic and design notes -->
+<rect x="75" y="840" width="1450" height="120" rx="13" class="note"/>
+<text x="100" y="875" class="head">TRAFFIC FLOW &amp; DESIGN NOTES</text>
+<text x="100" y="905" class="body">Public subnet → Public route table → Internet Gateway → Internet.</text>
+<text x="100" y="930" class="body">Private EC2 → Private route table → NAT Gateway in Public Subnet A → Internet Gateway → Internet / SSM endpoints.</text>
+<text x="100" y="952" class="small">Both private subnets share one NAT Gateway in AZ A: cost-conscious lab design, not AZ-resilient production architecture. SSM access uses outbound instance communication; no inbound SSH is opened.</text>
+</svg>

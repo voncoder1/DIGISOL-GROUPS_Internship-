@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-15T00:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="digisol-week5-vpc" name="Digisol Week 5 AWS VPC">
+    <mxGraphModel dx="1600" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="DIGISOL | AWS WEEK 5 — VPC ARCHITECTURE" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1400" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin" value="Administrator&lt;br&gt;Browser / AWS Console" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="250" y="78" width="260" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="ssm" value="AWS Systems Manager&lt;br&gt;Session Manager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="625" y="78" width="330" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="endpoints" value="AWS public / SSM endpoints" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="78" width="300" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="vpc" value="VPC: Digisol-Week5-VPC&lt;br&gt;10.0.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFF;strokeColor=#4472C4;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingTop=12;spacingLeft=14;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="205" width="1530" height="790" as="geometry"/>
+        </mxCell>
+        <mxCell id="pubrt" value="Public route table&lt;br&gt;Digisol-Public-RT&lt;br&gt;0.0.0.0/0 → Internet Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7F8C8D;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="75" y="275" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="privrt" value="Private route table&lt;br&gt;Digisol-Private-RT&lt;br&gt;0.0.0.0/0 → NAT Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7F8C8D;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="445" y="275" width="390" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="igw" value="Internet Gateway&lt;br&gt;Digisol-Week5-IGW&lt;br&gt;Attached to VPC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="275" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="azA" value="Availability Zone A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#7F8C8D;strokeWidth=1;dashed=1;verticalAlign=top;align=left;spacingTop=10;spacingLeft=10;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="420" width="690" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="azB" value="Availability Zone B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#7F8C8D;strokeWidth=1;dashed=1;verticalAlign=top;align=left;spacingTop=10;spacingLeft=10;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="835" y="420" width="690" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="pubA" value="PUBLIC SUBNET A — Digisol-Public-A&lt;br&gt;10.0.1.0/24&lt;br&gt;Uses Digisol-Public-RT&lt;br&gt;&lt;br&gt;NAT Gateway: Digisol-Week5-NAT • EIP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="110" y="480" width="620" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="privA" value="PRIVATE SUBNET A — Digisol-Private-A&lt;br&gt;10.0.11.0/24&lt;br&gt;Uses Digisol-Private-RT&lt;br&gt;&lt;br&gt;Ubuntu EC2 • No public IP • No inbound SSH" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#5B9BD5;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="110" y="650" width="620" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="pubB" value="PUBLIC SUBNET B — Digisol-Public-B&lt;br&gt;10.0.2.0/24&lt;br&gt;Uses Digisol-Public-RT&lt;br&gt;&lt;br&gt;Public IP assignment enabled" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="870" y="480" width="620" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="privB" value="PRIVATE SUBNET B — Digisol-Private-B&lt;br&gt;10.0.12.0/24&lt;br&gt;Uses Digisol-Private-RT&lt;br&gt;&lt;br&gt;Private workloads • No direct IGW route" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#5B9BD5;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="870" y="650" width="620" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="notes" value="TRAFFIC FLOW &amp; DESIGN NOTES&lt;br&gt;Public subnet → Public route table → Internet Gateway → Internet.&lt;br&gt;Private EC2 → Private route table → NAT Gateway in Public Subnet A → Internet Gateway → Internet / SSM endpoints.&lt;br&gt;Both private subnets share one NAT Gateway in AZ A: cost-conscious lab design, not AZ-resilient production architecture. SSM uses outbound instance communication; no inbound SSH is opened." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C65911;align=left;spacing=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="840" width="1450" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="management" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;dashed=1;strokeWidth=2;strokeColor=#C65911;fontSize=11;" edge="1" parent="1" source="admin" target="ssm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="service access" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;dashed=1;strokeWidth=2;strokeColor=#C65911;fontSize=11;" edge="1" parent="1" source="ssm" target="endpoints">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
